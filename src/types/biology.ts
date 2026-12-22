@@ -21,9 +21,9 @@ export interface LabStep {
   id: number;
   shortTitle: string;
   title: string;
-  body: string; // Max 3–4 short lines, with {{term}} markers for glossary popovers
+  body: string;
   realLifeLink: string;
-  highlightPart: string; // Passed to SVG lab component
+  highlightPart: string;
 }
 
 export interface WhatIfToggle {
@@ -66,15 +66,65 @@ export interface DoodleSheetData {
   examTraps: string[];
 }
 
+/* ==================== NEW REAL-DIAGRAM + MIND-MAP ATLAS TYPES ==================== */
+
+export interface DiagramSubComponent {
+  id: string;
+  label: string;
+  shortTag?: string;
+  definition: string; // Simple definition from scratch
+  howItWorks: string; // Mechanism strictly SEBA Class 10 level
+  realLifeExample: string;
+  whatIfFails: string; // Failure / board question angle
+  pageRef: string; // e.g., "SEBA Ch 7 • p. 118"
+}
+
+export interface DiagramZoomView {
+  id: string;
+  label: string;
+  src3d: string;
+  srcBook: string;
+  sourceCredit3d: string;
+  sourceCreditBook: string;
+  width: number;
+  height: number;
+  pinOnBook?: boolean; // true only when book image is the exact coordinate map (e.g. SexDet)
+}
+
+export interface DiagramMajorPart {
+  id: string;
+  label: string;
+  shortLabel: string;
+  pinX: number; // % of rendered image width (0..100)
+  pinY: number; // % of rendered image height (0..100)
+  zoomX: number; // % target center X
+  zoomY: number; // % target center Y
+  scale: number; // CSS zoom scale (1.0 = overview)
+  badgeNum: number;
+  accentColor: string;
+  summary: string;
+  swapToView?: DiagramZoomView; // Real close-up swap (Neuron, Reflex Arc, Alveoli, Double Circ., Nephron, Placenta)
+  subComponents: DiagramSubComponent[];
+}
+
+export interface StationDiagramAtlas {
+  labId: LabId;
+  primaryView: DiagramZoomView;
+  malePrimaryView?: DiagramZoomView; // Used for Station 02 (Hormones) & Station 07 (Reproduction)
+  bookRecallLabels: string[]; // Key SEBA diagram labels for Tab 2 "Test Yourself" recall
+  parts: DiagramMajorPart[]; // Female (or unisex) major parts
+  maleParts?: DiagramMajorPart[]; // Male-specific hotspots & sub-components for St 02 & St 07
+}
+
 export interface StationData {
   id: string;
   trackId: string;
   number: string; // "01" .. "08"
   title: string;
   shortTitle: string;
-  chapter: string; // e.g., "SEBA Ch 7, Sec 7.1"
-  pages: string; // e.g., "pp. 115–120"
-  badgeText: string; // e.g., "Ch 7 • pp. 115–120"
+  chapter: string;
+  pages: string;
+  badgeText: string;
   bodyRegion: 'head' | 'chest' | 'belly' | 'lower';
   chronologicalRole: string;
   bridgeToNext?: {
@@ -120,17 +170,4 @@ export interface ProgressState {
   coachMarkSeen: boolean;
   lastVisitedStationId: string | null;
   stations: Record<string, StationProgress>;
-}
-
-export interface InteractiveLabProps {
-  activeStep: number;
-  playing: boolean;
-  whatIfState: Record<string, boolean>;
-  contraceptiveMode: string;
-  sex: BiologicalSex;
-  selectedHotspot: string | null;
-  onSelectHotspot: (id: string | null, label?: string, detail?: string) => void;
-  onToggleWhatIf?: (id: string) => void;
-  onSetContraceptiveMode?: (mode: string) => void;
-  onSexChange?: (sex: BiologicalSex) => void;
 }

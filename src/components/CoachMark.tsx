@@ -10,24 +10,24 @@ interface CoachMarkProps {
 const CUES = [
   {
     id: 0,
-    title: 'Tap Glowing Dots',
-    text: 'Tap glowing dots on the diagram to inspect any organ.',
-    positionClass: 'top-[195px] left-1/2 -translate-x-1/2',
-    ringClass: 'top-[132px] left-1/2 -translate-x-1/2'
+    title: 'Tap Numbered Pins to Zoom',
+    text: 'Tap any numbered pin or organ chip to smoothly zoom in — or swap to real close-ups like Neuron, Alveoli, Nephron & Placenta!',
+    positionClass: 'top-[250px] inset-x-4 mx-auto',
+    ringClass: 'top-[175px] left-1/2 -ml-8'
   },
   {
     id: 1,
-    title: 'Step Through Slow-Mo',
-    text: 'Tap Next Step to watch the body work in slow motion.',
-    positionClass: 'top-[325px] left-1/2 -translate-x-1/2',
-    ringClass: 'top-[408px] right-8'
+    title: 'Switch 3D-Feel / Book View',
+    text: 'Toggle between shaded 3D-feel medical illustrations and the exact SEBA/NCERT textbook diagram anytime.',
+    positionClass: 'top-[230px] inset-x-4 mx-auto',
+    ringClass: 'top-[136px] left-6'
   },
   {
     id: 2,
-    title: 'Break It / What-If!',
-    text: 'Flip a What-If switch OFF to break it and instantly see WHY that part matters!',
-    positionClass: 'bottom-[195px] left-1/2 -translate-x-1/2',
-    ringClass: 'bottom-[110px] right-10'
+    title: 'Unfold Mind-Map Branches',
+    text: 'Tap any branch in the Mind-Map Callout Tree for Simple Definition, How It Works, Real-Life Example, and SEBA Exam Traps.',
+    positionClass: 'bottom-[150px] inset-x-4 mx-auto',
+    ringClass: 'bottom-[70px] right-10'
   }
 ];
 
@@ -86,7 +86,7 @@ export function CoachMark({ open, onDismiss }: CoachMarkProps) {
           initial={{ y: 12, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.2 }}
-          className={`absolute ${cue.positionClass} w-[calc(100%-32px)] max-w-[360px] rounded-2xl border border-sky-400/60 bg-[#131B2E] p-4 text-white shadow-2xl`}
+          className={`absolute ${cue.positionClass} max-w-[358px] rounded-2xl border border-sky-400/60 bg-[#131B2E] p-4 text-white shadow-2xl`}
         >
           <div className="mb-1.5 flex items-center justify-between">
             <span className="rounded-full bg-sky-500/20 px-2.5 py-0.5 font-mono text-[11px] font-bold text-sky-300">

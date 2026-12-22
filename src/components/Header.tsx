@@ -77,7 +77,7 @@ export function Header({
               ? 'border-amber-400/80 bg-gradient-to-r from-amber-500/25 to-red-500/25 text-amber-200 shadow-[0_0_12px_rgba(245,158,11,0.35)]'
               : 'border-slate-300 bg-slate-100 text-slate-700 hover:border-amber-400/60 dark:border-[#24304A] dark:bg-[#131B2E] dark:text-slate-200'
           }`}
-          title="Opens stations straight into Revision Vault & Doodle Sheet"
+          title="Opens stations straight into Exam Revision"
         >
           <Zap
             className={`h-3.5 w-3.5 ${
