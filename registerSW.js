@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/seba-biomap-10/sw.js', { scope: '/seba-biomap-10/' })})}
