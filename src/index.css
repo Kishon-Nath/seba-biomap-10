@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100vw;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Authentic Light Notebook Paper Surface for Doodle Sheet (ALWAYS light in both themes) */
+.doodle-paper {
+  background-color: #FFFDF7;
+  background-image:
+    linear-gradient(to right, transparent 36px, #FCA5A5 36px, #FCA5A5 37.5px, transparent 37.5px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 23px,
+      #DBEAFE 23px,
+      #DBEAFE 24px
+    );
+  color: #1E293B;
+}
+
+.dark .doodle-paper {
+  background-color: #FFFDF7;
+  color: #1E293B;
+}
+
+/* 3D Flashcard Flip */
+.flashcard-scene {
+  perspective: 1000px;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 192px;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+/* Subtle SVG flow animations */
+@keyframes dashFlow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulseRing {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.35;
+  }
+}
+
+@keyframes wobbleBike {
+  0%, 100% {
+    transform: rotate(-11deg) translateX(-4px);
+  }
+  50% {
+    transform: rotate(12deg) translateX(5px);
+  }
+}
+
+@keyframes heartbeatPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.07);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-dash-flow {
+  animation: dashFlow 1.1s linear infinite;
+}
+
+.animate-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRing 1.7s ease-in-out infinite;
+}
+
+.animate-wobble {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: wobbleBike 0.9s ease-in-out infinite;
+}
+
+.animate-heartbeat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heartbeatPulse 0.95s ease-in-out infinite;
+}
+
+/* Hide scrollbars on horizontal step pills while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth focus ring for accessibility */
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #38BDF8;
+  outline-offset: 2px;
+}
