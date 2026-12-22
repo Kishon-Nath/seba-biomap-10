@@ -1,27 +1,41 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, BookOpen, Search, X } from 'lucide-react';
+import { DIAGRAM_ATLAS } from '../data/diagramAtlas';
 import { TRACK_1_STATIONS } from '../data/track1Human';
-import type { StationData } from '../types/biology';
+import type { BiologicalSex, StationData } from '../types/biology';
+
+export interface SearchJumpTarget {
+  stationId: string;
+  partIndex?: number;
+  subIndex?: number;
+  query?: string;
+}
 
 interface SearchModalProps {
   open: boolean;
+  sex: BiologicalSex;
   onClose: () => void;
-  onJumpToStation: (stationId: string, highlightQuery?: string) => void;
+  onJumpToStation: (target: SearchJumpTarget) => void;
 }
 
 interface SearchHit {
+  key: string;
   station: StationData;
+  partIndex?: number;
+  subIndex?: number;
   matchReason: string;
+  breadcrumb?: string;
 }
 
-export function SearchModal({ open, onClose, onJumpToStation }: SearchModalProps) {
+export function SearchModal({ open, sex, onClose, onJumpToStation }: SearchModalProps) {
   const [query, setQuery] = useState('');
 
   const results = useMemo<SearchHit[]>(() => {
     const q = query.trim().toLowerCase();
     if (!q) {
       return TRACK_1_STATIONS.map((station) => ({
+        key: station.id,
         station,
         matchReason: station.badgeText
       }));
@@ -29,28 +43,87 @@ export function SearchModal({ open, onClose, onJumpToStation }: SearchModalProps
 
     const hits: SearchHit[] = [];
     for (const station of TRACK_1_STATIONS) {
+      const atlas = DIAGRAM_ATLAS[station.labId];
+      const parts = sex === 'male' && atlas.maleParts ? atlas.maleParts : atlas.parts;
+
+      // 1. Deep-search inside every Major Part & Sub-Component of DIAGRAM_ATLAS
+      let foundDeepHit = false;
+      for (let pIdx = 0; pIdx < parts.length; pIdx++) {
+        const part = parts[pIdx];
+        for (let sIdx = 0; sIdx < part.subComponents.length; sIdx++) {
+          const sub = part.subComponents[sIdx];
+          const haystack = [
+            sub.label,
+            sub.definition,
+            sub.howItWorks,
+            sub.realLifeExample,
+            sub.whatIfFails,
+            sub.pageRef,
+            ...(sub.keySteps ?? []),
+            sub.activityBox ? `${sub.activityBox.title} ${sub.activityBox.setup} ${sub.activityBox.observation} ${sub.activityBox.conclusion}` : '',
+            sub.comparisonTable ? `${sub.comparisonTable.title} ${sub.comparisonTable.rows.flat().join(' ')}` : '',
+            ...(sub.boardQA ? sub.boardQA.map((qa) => `${qa.question} ${qa.answer}`) : [])
+          ]
+            .join(' ')
+            .toLowerCase();
+
+          if (haystack.includes(q)) {
+            foundDeepHit = true;
+            hits.push({
+              key: `${station.id}-${pIdx}-${sIdx}`,
+              station,
+              partIndex: pIdx,
+              subIndex: sIdx,
+              breadcrumb: `${part.shortLabel} → ${sub.label}`,
+              matchReason: sub.pageRef
+            });
+            break; // One best sub-component hit per major part to keep results crisp
+          }
+        }
+        if (!foundDeepHit && (part.label.toLowerCase().includes(q) || part.summary.toLowerCase().includes(q))) {
+          foundDeepHit = true;
+          hits.push({
+            key: `${station.id}-${pIdx}-0`,
+            station,
+            partIndex: pIdx,
+            subIndex: 0,
+            breadcrumb: `${part.shortLabel} → ${part.subComponents[0]?.label ?? ''}`,
+            matchReason: part.summary.slice(0, 62) + '…'
+          });
+        }
+      }
+
+      if (foundDeepHit) continue;
+
+      // 2. Fallback match against station metadata, bullets, flashcards & keywords
       const inTitle = station.title.toLowerCase().includes(q);
       const inPages =
         station.pages.toLowerCase().includes(q) || station.badgeText.toLowerCase().includes(q);
       const matchedKeyword = station.searchKeywords.find((k) => k.toLowerCase().includes(q));
       const matchedBullet = station.bullets.find((b) => b.toLowerCase().includes(q));
-      const matchedStep = station.steps.find(
-        (s) => s.title.toLowerCase().includes(q) || s.body.toLowerCase().includes(q)
+      const matchedCard = station.flashcards.find(
+        (c) => c.question.toLowerCase().includes(q) || c.answer.toLowerCase().includes(q)
       );
 
-      if (inTitle || inPages || matchedKeyword || matchedBullet || matchedStep) {
+      if (inTitle || inPages || matchedKeyword || matchedBullet || matchedCard) {
         let matchReason = station.badgeText;
         if (inPages) matchReason = `Page match • ${station.badgeText}`;
-        else if (matchedStep) matchReason = `Step ${matchedStep.id}: ${matchedStep.title}`;
         else if (matchedKeyword) matchReason = `Keyword: "${matchedKeyword}"`;
+        else if (matchedCard) matchReason = `Flashcard: ${matchedCard.question.slice(0, 50)}…`;
         else if (matchedBullet) matchReason = matchedBullet.slice(0, 56) + '…';
-        hits.push({ station, matchReason });
+        hits.push({
+          key: station.id,
+          station,
+          partIndex: 0,
+          subIndex: 0,
+          matchReason
+        });
       }
     }
-    return hits;
-  }, [query]);
+    return hits.slice(0, 20);
+  }, [query, sex]);
 
-  const quickChips = ['p. 99', 'synapse', 'adrenaline', 'bile', 'alveoli', 'nephron', 'placenta', 'XY'];
+  const quickChips = ['agarbatti', 'hypertension', '180', 'puberty', 'synapse', 'bile', 'alveoli', 'XY'];
 
   return (
     <AnimatePresence>
@@ -75,7 +148,7 @@ export function SearchModal({ open, onClose, onJumpToStation }: SearchModalProps
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search organ, enzyme, hormone, p. 99..."
+                placeholder="Search organ, agarbatti, hypertension, 180, p. 99..."
                 className="h-12 w-full rounded-xl border border-slate-300 bg-white pl-9 pr-3 text-[15px] text-slate-900 placeholder:text-slate-400 dark:border-[#24304A] dark:bg-[#131B2E] dark:text-white"
               />
             </div>
@@ -104,19 +177,24 @@ export function SearchModal({ open, onClose, onJumpToStation }: SearchModalProps
           </div>
 
           {/* Results */}
-          <div className="flex-1 overflow-y-auto p-3">
+          <div className="flex-1 overflow-y-auto p-3 pb-10">
             {results.length === 0 ? (
               <div className="mt-10 text-center text-[15px] text-slate-500 dark:text-slate-400">
-                No SEBA Track 1 match for &ldquo;{query}&rdquo;. Try &ldquo;bile&rdquo;, &ldquo;nephron&rdquo;, or &ldquo;p. 115&rdquo;.
+                No SEBA Track 1 match for &ldquo;{query}&rdquo;. Try &ldquo;agarbatti&rdquo;, &ldquo;hypertension&rdquo;, &ldquo;180&rdquo;, or &ldquo;puberty&rdquo;.
               </div>
             ) : (
               <div className="space-y-2.5">
-                {results.map(({ station, matchReason }) => (
+                {results.map((hit) => (
                   <button
-                    key={station.id}
+                    key={hit.key}
                     type="button"
                     onClick={() => {
-                      onJumpToStation(station.id, query.trim() || undefined);
+                      onJumpToStation({
+                        stationId: hit.station.id,
+                        partIndex: hit.partIndex,
+                        subIndex: hit.subIndex,
+                        query: query.trim() || undefined
+                      });
                       setQuery('');
                       onClose();
                     }}
@@ -125,18 +203,23 @@ export function SearchModal({ open, onClose, onJumpToStation }: SearchModalProps
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="rounded-md bg-sky-500/15 px-1.5 py-0.5 font-mono text-[11px] font-bold text-sky-600 dark:text-sky-400">
-                          {station.number}
+                          {hit.station.number}
                         </span>
                         <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-500 dark:text-slate-400">
                           <BookOpen className="h-3 w-3" />
-                          {station.badgeText}
+                          {hit.station.badgeText}
                         </span>
                       </div>
                       <h4 className="mt-1 truncate text-[15px] font-bold text-slate-900 dark:text-white">
-                        {station.title}
+                        {hit.station.title}
                       </h4>
-                      <p className="mt-0.5 truncate text-[13px] text-amber-600 dark:text-amber-400">
-                        {matchReason}
+                      {hit.breadcrumb && (
+                        <p className="mt-0.5 truncate text-[12px] font-bold text-sky-700 dark:text-[#38BDF8]">
+                          Jump: {hit.breadcrumb}
+                        </p>
+                      )}
+                      <p className="mt-0.5 truncate text-[12px] text-amber-600 dark:text-amber-400">
+                        {hit.matchReason}
                       </p>
                     </div>
                     <ArrowRight className="h-5 w-5 shrink-0 text-sky-500" />

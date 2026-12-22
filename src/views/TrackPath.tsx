@@ -26,7 +26,7 @@ export function TrackPath({
   const masteredCount = TRACK_1_STATIONS.filter((s) => stationsProgress[s.id]?.mastered).length;
 
   return (
-    <div className="pb-10">
+    <div className="pb-24">
       {/* Sticky Sub-Header Bar: Master Male/Female Toggle + Mini Silhouette Preview */}
       <div className="sticky top-14 z-30 border-b border-slate-200 bg-white/95 px-3.5 py-2.5 backdrop-blur-md dark:border-[#24304A] dark:bg-[#0B0F19]/95">
         <div className="flex items-center justify-between gap-2">

@@ -93,7 +93,7 @@ export function HomeHub({
     TRACK_1_STATIONS.find((s) => s.id === lastVisitedStationId) ?? TRACK_1_STATIONS[0];
 
   return (
-    <div className="space-y-4 px-3.5 pb-8 pt-3.5">
+    <div className="space-y-4 px-3.5 pb-24 pt-3.5">
       {/* Top Summary Strip */}
       <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-[#24304A] dark:bg-[#131B2E]">
         <div className="flex items-center justify-between gap-2">

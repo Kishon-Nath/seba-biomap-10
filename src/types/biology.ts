@@ -17,25 +17,6 @@ export interface GlossaryEntry {
   pageRef: string;
 }
 
-export interface LabStep {
-  id: number;
-  shortTitle: string;
-  title: string;
-  body: string;
-  realLifeLink: string;
-  highlightPart: string;
-}
-
-export interface WhatIfToggle {
-  id: string;
-  label: string;
-  activeLabel: string;
-  brokenSummary: string;
-  sebaQuestion: string;
-  kind?: 'toggle' | 'cycle';
-  options?: { value: string; label: string; summary: string; question: string }[];
-}
-
 export interface FlashcardItem {
   id: string;
   question: string;
@@ -57,6 +38,23 @@ export interface ComparisonTable {
   rows: string[][];
 }
 
+export interface ActivityBox {
+  title: string;
+  setup: string;
+  observation: string;
+  conclusion: string;
+}
+
+export interface BoardQA {
+  question: string;
+  answer: string;
+}
+
+export interface RecallPrompt {
+  prompt: string;
+  answer: string;
+}
+
 export interface DoodleSheetData {
   title: string;
   stamp: string;
@@ -66,16 +64,20 @@ export interface DoodleSheetData {
   examTraps: string[];
 }
 
-/* ==================== NEW REAL-DIAGRAM + MIND-MAP ATLAS TYPES ==================== */
+/* ==================== REAL-DIAGRAM + MIND-MAP ATLAS TYPES ==================== */
 
 export interface DiagramSubComponent {
   id: string;
   label: string;
   shortTag?: string;
-  definition: string; // Simple definition from scratch
-  howItWorks: string; // Mechanism strictly SEBA Class 10 level
-  realLifeExample: string;
-  whatIfFails: string; // Failure / board question angle
+  definition: string; // Simple definition from scratch (supports {{glossary}} tokens)
+  howItWorks: string; // Mechanism strictly SEBA Class 10 level (supports {{glossary}} tokens)
+  realLifeExample: string; // (supports {{glossary}} tokens)
+  whatIfFails: string; // Failure / board question angle (supports {{glossary}} tokens)
+  keySteps?: string[]; // Numbered chronological steps (supports {{glossary}} tokens)
+  comparisonTable?: ComparisonTable; // Structured SEBA comparison table
+  activityBox?: ActivityBox; // SEBA textbook activity box
+  boardQA?: BoardQA[]; // Exact SEBA Intext & Exercise Q&A
   pageRef: string; // e.g., "SEBA Ch 7 • p. 118"
 }
 
@@ -103,15 +105,26 @@ export interface DiagramMajorPart {
   badgeNum: number;
   accentColor: string;
   summary: string;
-  swapToView?: DiagramZoomView; // Real close-up swap (Neuron, Reflex Arc, Alveoli, Double Circ., Nephron, Placenta)
+  swapToView?: DiagramZoomView; // Real close-up swap (Neuron, Reflex Arc, Alveoli, Pathways, Double Circ., Nephron, Dialysis, Placenta)
   subComponents: DiagramSubComponent[];
+}
+
+export interface RevisionDiagramTab {
+  id: string;
+  label: string;
+  src: string;
+  credit: string;
+  width: number;
+  height: number;
 }
 
 export interface StationDiagramAtlas {
   labId: LabId;
   primaryView: DiagramZoomView;
   malePrimaryView?: DiagramZoomView; // Used for Station 02 (Hormones) & Station 07 (Reproduction)
-  bookRecallLabels: string[]; // Key SEBA diagram labels for Tab 2 "Test Yourself" recall
+  bookRecallLabels: string[]; // Key SEBA diagram labels for Tab 2
+  recallPrompts?: RecallPrompt[]; // Active Recall Exam Drill prompts in Tab 2
+  revisionTabs?: RevisionDiagramTab[]; // Extra textbook diagram tabs shown in Tab 2
   parts: DiagramMajorPart[]; // Female (or unisex) major parts
   maleParts?: DiagramMajorPart[]; // Male-specific hotspots & sub-components for St 02 & St 07
 }
@@ -133,8 +146,6 @@ export interface StationData {
     teaser: string;
   };
   labId: LabId;
-  steps: LabStep[];
-  whatIfs: WhatIfToggle[];
   doodle: DoodleSheetData;
   bullets: string[];
   flashcards: FlashcardItem[];

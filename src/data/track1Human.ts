@@ -18,63 +18,6 @@ export const TRACK_1_STATIONS: StationData[] = [
       teaser: 'Nerves cannot reach every cell and need reset time, so glands send chemical messengers through blood.'
     },
     labId: 'brain',
-    steps: [
-      {
-        id: 1,
-        shortTitle: 'Receptors',
-        title: 'Sense Receptors Pick Up Signals',
-        body: 'Special tips of nerve cells detect our surroundings: {{olfactory}} in the nose sense smell, and {{gustatory}} on the tongue sense taste. Without smell signals, food feels flat even if sugar tastes sweet.',
-        realLifeLink: 'Pinch your nose and eat sugar — it tastes sweet, yet loses its flavour because smell is blocked.',
-        highlightPart: 'receptors'
-      },
-      {
-        id: 2,
-        shortTitle: 'Synapse',
-        title: 'Neuron Impulse & Synapse Gap',
-        body: 'A {{dendrite}} picks up information and triggers a chemical reaction creating an electrical impulse. It shoots down the {{axon}} to the nerve ending, crossing the tiny {{synapse}} gap as chemicals to start the next neuron.',
-        realLifeLink: 'Think of a relay race where runners pass a baton across a short gap to keep the signal moving.',
-        highlightPart: 'synapse'
-      },
-      {
-        id: 3,
-        shortTitle: 'Reflex Arc',
-        title: 'Spinal Cord Shortcut (Reflex Arc)',
-        body: 'Touch a hot tawa and the signal races through a {{reflex arc}}: skin receptor → sensory neuron → spinal cord relay → motor neuron → arm muscle pulls back BEFORE your thinking brain even finishes processing it.',
-        realLifeLink: 'Waiting for the brain to "think" about heat would burn your fingers badly.',
-        highlightPart: 'reflex'
-      },
-      {
-        id: 4,
-        shortTitle: 'Brain Parts',
-        title: 'Human Brain & Protection',
-        body: 'Fore-brain handles thinking, memory & hunger. Hind-brain has {{cerebellum}} (posture, balance, bicycle riding) and {{medulla}} (involuntary BP, salivation, vomiting). Skull + fluid balloon + vertebral column cushion them. Muscle proteins change shape to pull bone.',
-        realLifeLink: 'When you ride a bicycle in a straight line, your cerebellum is doing the balancing automatically.',
-        highlightPart: 'brain'
-      }
-    ],
-    whatIfs: [
-      {
-        id: 'cut_spinal',
-        label: 'Cut Spinal Cord Reflex Path',
-        activeLabel: 'Spinal Path CUT!',
-        brokenSummary: 'The electrical signal stops dead at the damaged spinal cord. Your hand stays touching the hot tawa because neither reflex nor brain signals can cross.',
-        sebaQuestion: 'SEBA Q: "Which signals will get disrupted in case of a spinal cord injury?" → Both reflex actions and nerve impulses passing between brain and body.'
-      },
-      {
-        id: 'disable_cerebellum',
-        label: 'Disable Cerebellum',
-        activeLabel: 'Cerebellum OFF!',
-        brokenSummary: 'The cyclist wobbles and falls off the straight line! Walking straight, picking up a pencil, and riding a bicycle need precise cerebellum balance.',
-        sebaQuestion: 'SEBA Q: "What is the role of the cerebellum?" → Precision of voluntary actions and maintaining posture and balance (NOT heartbeat!).'
-      },
-      {
-        id: 'disable_medulla',
-        label: 'Disable Medulla',
-        activeLabel: 'Medulla Alert!',
-        brokenSummary: 'Blood pressure, salivation, and vomiting controls fail and flash red. Medulla in the hind-brain runs automatic survival actions without conscious thought.',
-        sebaQuestion: 'SEBA Q: "Which part of the brain controls involuntary actions like blood pressure and salivation?" → Medulla (hind-brain).'
-      }
-    ],
     doodle: {
       title: 'Brain, Neuron & Reflex Arc',
       stamp: 'SEBA Ch 7 • pp. 115–120',
@@ -192,63 +135,6 @@ export const TRACK_1_STATIONS: StationData[] = [
       teaser: 'Commands and hormones need energy to run — time to take in food and break it down into fuel.'
     },
     labId: 'hormone',
-    steps: [
-      {
-        id: 1,
-        shortTitle: 'Why Blood?',
-        title: 'Limits of Electrical Nerves',
-        body: 'Electrical impulses only reach cells wired to nervous tissue, and each cell needs time to reset before firing again. So {{endocrine}} pour chemical messengers (hormones) straight into blood to reach EVERY cell steadily.',
-        realLifeLink: 'Think of nerves like a landline wire (fast, limited rooms) and hormones like Wi-Fi/radio signals reaching everywhere.',
-        highlightPart: 'all'
-      },
-      {
-        id: 2,
-        shortTitle: 'Adrenaline',
-        title: 'Adrenaline Fight-or-Flight',
-        body: 'In scary moments, adrenal glands release {{adrenaline}} into blood. Heart beats faster for more O₂, breathing speeds up, and blood is diverted away from digestive system and skin toward skeletal leg muscles.',
-        realLifeLink: 'Notice your stomach feels weird and heart pounds right before running from a stray dog or entering an exam hall.',
-        highlightPart: 'adrenal'
-      },
-      {
-        id: 3,
-        shortTitle: 'Growth & Sex',
-        title: 'Thyroxin, Growth & Puberty',
-        body: 'Pituitary releases growth hormone (dwarfism if too little). Thyroid makes {{thyroxin}} using iodine to regulate carb, protein & fat metabolism. At puberty, testes make testosterone (male) and ovaries make oestrogen (female).',
-        realLifeLink: 'Use the Male/Female switch at the top to see Testes vs Ovaries light up in the torso.',
-        highlightPart: 'thyroid_puberty'
-      },
-      {
-        id: 4,
-        shortTitle: 'Insulin',
-        title: 'Insulin & Feedback Mechanism',
-        body: 'Pancreas senses rising blood sugar and releases {{insulin}} to bring it down. The timing and exact amount of hormone release are controlled by a {{feedback mechanism}} — when sugar drops, insulin stops.',
-        realLifeLink: 'Works just like a room thermostat or automatic rice cooker switching off once ready.',
-        highlightPart: 'pancreas'
-      }
-    ],
-    whatIfs: [
-      {
-        id: 'dog_chase',
-        label: 'Trigger Emergency — Stray Dog Chase!',
-        activeLabel: 'Adrenaline SURGE!',
-        brokenSummary: 'Adrenal gland flashes! Heart pounds faster, ribcage expands rapidly for extra O₂, blood to the stomach/skin dims while leg skeletal muscles glow bright red for sprinting.',
-        sebaQuestion: 'SEBA Q: "How does our body respond when adrenaline is secreted into blood?" → Faster heartbeat, faster breathing, blood diverted from gut/skin to skeletal muscles.'
-      },
-      {
-        id: 'no_iodine',
-        label: 'Remove Iodine From Diet',
-        activeLabel: 'Goitre SWELLING!',
-        brokenSummary: 'Without iodine, the thyroid gland cannot synthesize thyroxin properly — the neck visibly swells up into Goitre!',
-        sebaQuestion: 'SEBA Q: "Why is the use of iodised salt advisable?" → Iodine is necessary for thyroid gland to make thyroxin; deficiency causes goitre (swollen neck).'
-      },
-      {
-        id: 'no_insulin',
-        label: 'Turn OFF Pancreas Insulin',
-        activeLabel: 'Sugar FLOOD (Diabetes)!',
-        brokenSummary: 'Yellow sugar cubes flood the bloodstream because insulin is missing! Patients with diabetes sometimes take insulin injections to restore control.',
-        sebaQuestion: 'SEBA Q: "Why are some patients of diabetes treated by giving injections of insulin?" → Their pancreas does not produce enough insulin, so injections lower high blood sugar.'
-      }
-    ],
     doodle: {
       title: 'Human Endocrine Glands Map',
       stamp: 'SEBA Ch 7 • pp. 122–125',
@@ -358,71 +244,6 @@ export const TRACK_1_STATIONS: StationData[] = [
       teaser: 'Glucose is now absorbed into blood — next we breathe in O₂ to unlock ATP energy from it.'
     },
     labId: 'digestion',
-    steps: [
-      {
-        id: 1,
-        shortTitle: 'Mouth',
-        title: 'Mouth & Oesophagus',
-        body: 'Teeth crush food and saliva wets it. {{salivary amylase}} breaks complex starch into simple sugar (Activity 6.3 iodine test stays colourless with saliva!). Rhythmic {{peristalsis}} pushes food down the oesophagus.',
-        realLifeLink: 'Chew plain rice slowly for 30 seconds — it starts tasting slightly sweet from starch turning into sugar.',
-        highlightPart: 'mouth'
-      },
-      {
-        id: 2,
-        shortTitle: 'Stomach',
-        title: 'Stomach Acid & Protein Start',
-        body: 'Gastric glands release HCl (makes medium acidic + kills germs), {{pepsin}} (digests protein), and mucus (protects inner wall). A sphincter muscle releases small bits of food into the small intestine.',
-        realLifeLink: 'Skipping meals while acid sits inside can cause burning acidity when mucus protection is stressed.',
-        highlightPart: 'stomach'
-      },
-      {
-        id: 3,
-        shortTitle: 'Liver/Panc.',
-        title: 'Small Intestine Helpers',
-        body: 'Liver’s bile juice makes acidic food alkaline and does {{emulsification}} — breaking huge fat globules into tiny droplets. Pancreas sends trypsin (protein) and lipase (breaks down emulsified fat).',
-        realLifeLink: 'Bile acts just like kitchen soap splitting big oily grease into tiny wash-away dots.',
-        highlightPart: 'helpers'
-      },
-      {
-        id: 4,
-        shortTitle: 'Villi',
-        title: 'Complete Digestion & Villi',
-        body: 'Intestinal juice finishes the job: proteins → amino acids, carbs → glucose, fats → fatty acids + glycerol. Finger-like {{villi}} massively increase surface area to absorb food into blood. Herbivores have longer small intestines to digest cellulose.',
-        realLifeLink: 'Cows eat grass (cellulose) so need a long intestine; tigers eat meat (easier to digest) so have a shorter one.',
-        highlightPart: 'villi'
-      },
-      {
-        id: 5,
-        shortTitle: 'Large Int.',
-        title: 'Large Intestine, Anus & Caries',
-        body: 'Unabsorbed food enters the large intestine where more villi absorb remaining water. Waste leaves via the anus (anal sphincter). On teeth, plaque lets bacteria turn sugar into acid that softens enamel — dental caries.',
-        realLifeLink: 'Brushing removes sticky bacterial plaque before acids can eat holes into tooth enamel.',
-        highlightPart: 'large'
-      }
-    ],
-    whatIfs: [
-      {
-        id: 'no_mucus',
-        label: 'Turn OFF Stomach Mucus',
-        activeLabel: 'Acid BURNING Wall!',
-        brokenSummary: 'The green protective lining vanishes! HCl burns bright red patches directly on the inner stomach wall causing severe acidity and ulcers.',
-        sebaQuestion: 'SEBA Q: "What is the role of mucus in the stomach?" → Protects the inner lining of the stomach from the corrosive action of hydrochloric acid under normal conditions.'
-      },
-      {
-        id: 'no_hcl',
-        label: 'Turn OFF Stomach HCl',
-        activeLabel: 'Pepsin ASLEEP!',
-        brokenSummary: 'Pepsin icons turn grey ("Zzz")! Without HCl creating an acidic medium, pepsin cannot digest proteins at all, so protein chunks pass untouched.',
-        sebaQuestion: 'SEBA Q: "What is the role of the acid in our stomach?" → Creates an acidic medium which facilitates the action of the enzyme pepsin (and kills germs).'
-      },
-      {
-        id: 'no_bile',
-        label: 'Turn OFF Liver Bile',
-        activeLabel: 'Giant Fat CLOG!',
-        brokenSummary: 'Huge yellow fat blobs stay stuck together! Pancreatic lipase bounces off uselessly because fats are not emulsified and the food remains acidic.',
-        sebaQuestion: 'SEBA Q: "How are fats digested in our bodies?" → Bile salts emulsify large fat globules into small ones in the small intestine; then lipase breaks them into fatty acids & glycerol.'
-      }
-    ],
     doodle: {
       title: 'Alimentary Canal & Enzymes',
       stamp: 'SEBA Ch 6 • pp. 98–101',
@@ -532,63 +353,6 @@ export const TRACK_1_STATIONS: StationData[] = [
       teaser: 'Glucose sits at the gut and O₂ sits at the lungs — now pump both to every toe via a leak-proof highway.'
     },
     labId: 'respiration',
-    steps: [
-      {
-        id: 1,
-        shortTitle: 'Breathing',
-        title: 'Airway, Cartilage & Diaphragm',
-        body: 'Nostril hair & mucus filter dust. C-shaped {{cartilage rings}} keep the throat air-passage from collapsing. On inhale, ribs lift and diaphragm flattens so chest expands. A residual volume of air ALWAYS stays inside lungs.',
-        realLifeLink: 'Place a hand on your chest and take a deep breath — feel ribs lift out and belly push slightly down.',
-        highlightPart: 'airway'
-      },
-      {
-        id: 2,
-        shortTitle: 'Alveoli',
-        title: 'Alveoli & Haemoglobin',
-        body: 'Balloon-like {{alveoli}} expand exchange surface to ~80 m². {{haemoglobin}} in red blood cells carries O₂ — without it, diffusion alone would take 3 years to reach your toes! CO₂ is more soluble and travels mostly dissolved in blood.',
-        realLifeLink: '80 square metres inside your chest is about the size of a badminton court folded neatly into two lungs.',
-        highlightPart: 'alveoli'
-      },
-      {
-        id: 3,
-        shortTitle: 'Cytoplasm',
-        title: 'Step 1: Glucose (6C) → Pyruvate (3C)',
-        body: 'Inside EVERY living cell’s cytoplasm, 6-carbon glucose splits into 3-carbon {{pyruvate}}. This first step happens the same way whether oxygen is present or absent.',
-        realLifeLink: 'Every cell — yeast, human muscle, or brain — begins energy release with this exact same split.',
-        highlightPart: 'cytoplasm'
-      },
-      {
-        id: 4,
-        shortTitle: '3 Pathways',
-        title: 'The 3 Pyruvate Pathways',
-        body: '1) Yeast (no O₂): Ethanol (2C) + CO₂ + little energy. 2) Muscle (lack of O₂): {{lactic acid}} (3C) → cramps! 3) Mitochondria (with O₂): CO₂ (1C) + H₂O + high {{atp}} energy.',
-        realLifeLink: 'Running a sudden 200 m sprint outpaces oxygen supply, causing lactic acid cramps in your calves.',
-        highlightPart: 'pathways'
-      }
-    ],
-    whatIfs: [
-      {
-        id: 'no_cartilage',
-        label: 'Remove Cartilage Rings',
-        activeLabel: 'Windpipe COLLAPSED!',
-        brokenSummary: 'The throat air-passage collapses flat like a soft wet straw when air leaves! Rings of cartilage keep the airway open at all times.',
-        sebaQuestion: 'SEBA Q: "Why are rings of cartilage present in the throat?" → To ensure that the air-passage does not collapse.'
-      },
-      {
-        id: 'sprint_cramp',
-        label: 'Sprint Fast — Muscle Lack of O₂',
-        activeLabel: 'Lactic Acid CRAMP!',
-        brokenSummary: 'Muscle cells switch from mitochondria (with O₂) to the anaerobic muscle pathway! 3-carbon Lactic Acid piles up causing sudden leg cramps.',
-        sebaQuestion: 'SEBA Q: "What causes sudden cramps in our muscles during vigorous activity?" → Breakdown of pyruvate into 3-carbon lactic acid in lack of oxygen.'
-      },
-      {
-        id: 'no_haemoglobin',
-        label: 'Remove Haemoglobin',
-        activeLabel: '3 YEARS to Toe!',
-        brokenSummary: 'Oxygen dots crawl sluggishly from the lungs! A red timer shows "3 YEARS" because diffusion alone is way too slow for a large human body.',
-        sebaQuestion: 'SEBA Q: "Why is diffusion insufficient to meet oxygen requirements of multicellular organisms?" → Body volume is large and not all cells touch air; diffusion would take ~3 years to reach toes.'
-      }
-    ],
     doodle: {
       title: 'Lungs & 3-Pathway Glucose Split',
       stamp: 'SEBA Ch 6 • pp. 101–105',
@@ -696,63 +460,6 @@ export const TRACK_1_STATIONS: StationData[] = [
       teaser: 'Burning fuel dumps toxic urea into this very blood — time to filter it out without losing useful glucose.'
     },
     labId: 'heart',
-    steps: [
-      {
-        id: 1,
-        shortTitle: 'Blood/Lymph',
-        title: 'Blood & Lymph Components',
-        body: 'Plasma carries dissolved food, CO₂ and nitrogenous waste. RBCs carry O₂. {{platelets}} clot cuts to stop bleeding. Colourless {{lymph}} carries digested fat from intestine and drains excess fluid between cells.',
-        realLifeLink: 'When a knee scrape stops bleeding and forms a brown scab, platelets just saved your blood pressure.',
-        highlightPart: 'components'
-      },
-      {
-        id: 2,
-        shortTitle: 'Double Loop',
-        title: 'Double Circulation Loop',
-        body: 'In {{double circulation}}, blood passes through the heart TWICE per cycle: Lungs → Pulmonary Vein → Left Atrium → Left Ventricle → Aorta → Body → Vena Cava → Right Atrium → Right Ventricle → Pulmonary Artery → Lungs.',
-        realLifeLink: 'One loop sends blood for oxygen refill (lungs), the second delivers fuel to the whole body.',
-        highlightPart: 'loop'
-      },
-      {
-        id: 3,
-        shortTitle: '4 Chambers',
-        title: 'Why 4 Chambers & Thick Ventricles?',
-        body: 'A septum wall separates O₂-rich and CO₂-rich blood so warm-blooded birds and mammals get high energy to maintain body temperature. Ventricles pump farther so have thicker muscular walls than atria. Valves stop backflow.',
-        realLifeLink: 'Fishes only have a 2-chambered heart because they do not need extra energy to keep their body warm.',
-        highlightPart: 'chambers'
-      },
-      {
-        id: 4,
-        shortTitle: 'Vessels/BP',
-        title: 'Arteries, Veins, Capillaries & BP',
-        body: 'Arteries have thick elastic walls (high pressure, away from heart). Veins have thin walls + valves (toward heart). Capillaries are 1-cell thick for exchange. Normal BP is 120/80 mm Hg measured by a {{sphygmomanometer}}.',
-        realLifeLink: 'Press two fingers on your wrist to feel high-pressure artery pulses rushing away from your heart.',
-        highlightPart: 'vessels'
-      }
-    ],
-    whatIfs: [
-      {
-        id: 'hole_septum',
-        label: 'Punch Hole in Septum Wall',
-        activeLabel: 'Blood MIXING (Purple)!',
-        brokenSummary: 'Red O₂-rich and Blue CO₂-rich blood mix into dull purple! Body energy meter drops because cells stop receiving pure oxygen-rich blood.',
-        sebaQuestion: 'SEBA Q: "Why is it necessary to separate oxygenated and deoxygenated blood in mammals and birds?" → High energy needs to constantly maintain body temperature.'
-      },
-      {
-        id: 'no_platelets',
-        label: 'Turn OFF Platelets + Cut Vessel',
-        activeLabel: 'Nonstop LEAK (BP Drop)!',
-        brokenSummary: 'Blood leaks continuously out of the cut capillary and the BP gauge plummets! Platelets plug injuries so the pumping system never loses pressure.',
-        sebaQuestion: 'SEBA Q: "What happens if platelets are missing?" → Blood fails to clot at injury sites, causing excessive bleeding and dangerous loss of blood pressure.'
-      },
-      {
-        id: 'break_valves',
-        label: 'Break Heart Valves',
-        activeLabel: 'BACKFLOW Alert!',
-        brokenSummary: 'When ventricles squeeze hard, blood visibly shoots backward into the atria instead of forward into the aorta and pulmonary artery!',
-        sebaQuestion: 'SEBA Q: "What is the function of valves in the heart?" → Valves ensure blood does not flow backwards when the atria or ventricles contract.'
-      }
-    ],
     doodle: {
       title: '4-Chamber Heart & Double Circulation',
       stamp: 'SEBA Ch 6 • pp. 105–108',
@@ -860,63 +567,6 @@ export const TRACK_1_STATIONS: StationData[] = [
       teaser: 'One human body can now think, eat, breathe, pump & clean — next, pass DNA to the next generation.'
     },
     labId: 'kidney',
-    steps: [
-      {
-        id: 1,
-        shortTitle: 'Organs',
-        title: 'Human Excretory System',
-        body: 'Two bean-shaped kidneys sit in the abdomen, one on either side of the backbone. Urine flows down two ureters into a muscular urinary bladder (under nervous control, so we can usually control urination) and leaves via the urethra.',
-        realLifeLink: 'Because the bladder is muscular and wired to nerves, you can hold urination until you find a washroom.',
-        highlightPart: 'organs'
-      },
-      {
-        id: 2,
-        shortTitle: 'Filtration',
-        title: 'Step 1 — Glomerulus Filtration',
-        body: 'Each kidney holds huge numbers of filtration units called {{nephron}}. Blood passes through thin-walled capillaries into the cup-shaped {{bowman\'s capsule}}. Nitrogenous waste (urea), glucose, amino acids, salts and water filter in together.',
-        realLifeLink: 'Just like pouring tea through a fine strainer — useful liquid and tiny waste both drop in at first.',
-        highlightPart: 'filtration'
-      },
-      {
-        id: 3,
-        shortTitle: 'Reabsorb',
-        title: 'Step 2 — Selective Reabsorption',
-        body: 'As the initial filtrate flows down the coiled tube, {{selective reabsorption}} pulls useful glucose, amino acids, salts and the required amount of water BACK into blood capillaries. Water reabsorbed depends on excess water & waste.',
-        realLifeLink: 'On a hot dry day with little water drunk, kidneys pull back more water so urine looks dark and small.',
-        highlightPart: 'reabsorb'
-      },
-      {
-        id: 4,
-        shortTitle: 'Dialysis',
-        title: 'Artificial Kidney (Haemodialysis)',
-        body: 'When both kidneys fail due to infection or injury, {{haemodialysis}} cleans blood through semi-permeable tubes bathed in dialysing fluid (same osmotic pressure as blood, NO nitrogenous waste). NOTE: NO reabsorption occurs in dialysis.',
-        realLifeLink: 'Urea diffuses out from dirty blood into the clean fluid bath, and purified blood returns to the patient.',
-        highlightPart: 'dialysis'
-      }
-    ],
-    whatIfs: [
-      {
-        id: 'no_reabsorption',
-        label: 'Turn OFF Selective Reabsorption',
-        activeLabel: 'Glucose & Water LOST!',
-        brokenSummary: 'Useful green glucose and massive blue water pour straight into the collecting duct as urine! Dehydration and energy crash alert!',
-        sebaQuestion: 'SEBA Q: "Why is selective reabsorption important?" → It recovers useful glucose, amino acids, salts and required water back into blood instead of wasting them.'
-      },
-      {
-        id: 'dehydrated',
-        label: 'Dehydrated Day — Low Water Intake',
-        activeLabel: 'Saving WATER!',
-        brokenSummary: 'The tubule pulls MORE blue water dots back into the blood! Only a small volume of concentrated dark-yellow urine reaches the bladder.',
-        sebaQuestion: 'SEBA Q: "How is the amount of urine produced regulated?" → Depends on how much excess water is in the body and how much dissolved waste needs to be excreted.'
-      },
-      {
-        id: 'dialysis_mode',
-        label: 'Kidney Failure → Switch ON Dialysis',
-        activeLabel: 'Artificial Kidney ON!',
-        brokenSummary: 'View switches to semi-permeable dialysis tubes bathed in fresh fluid. Red urea waste diffuses out into the tank while clean blood returns — with NO reabsorption.',
-        sebaQuestion: 'SEBA Q: "How is an artificial kidney different from a normal kidney?" → An artificial kidney performs filtration/diffusion only; there is NO reabsorption.'
-      }
-    ],
     doodle: {
       title: 'Excretory System & Nephron Unit',
       stamp: 'SEBA Ch 6 • pp. 110–111',
@@ -1024,98 +674,6 @@ export const TRACK_1_STATIONS: StationData[] = [
       teaser: 'The zygote just formed inside the Fallopian tube — now watch the exact 50/50 genetic coin-flip.'
     },
     labId: 'repro',
-    steps: [
-      {
-        id: 1,
-        shortTitle: 'Puberty',
-        title: 'Puberty & Chromosome Halving',
-        body: 'During puberty, bodies mature to make germ cells (sperm/egg). Each germ cell carries HALF the chromosomes/DNA (23) so when they fuse, the baby gets the normal full set (46). Boys grow facial hair & deeper voice; girls develop breasts & begin {{menstruation}}.',
-        realLifeLink: 'Common puberty changes in BOTH boys and girls include thick hair in armpits/genital area, oily skin & pimples.',
-        highlightPart: 'puberty'
-      },
-      {
-        id: 2,
-        shortTitle: 'Male Sys.',
-        title: 'Male Reproductive System',
-        body: 'Testes sit in the scrotum outside the abdomen (needs LOWER temperature than body temp to make sperms!). Testes also make testosterone. Sperms travel up the {{vas deferens}}; seminal vesicles & prostate add fluid & nutrition. Urethra carries both urine and sperms.',
-        realLifeLink: 'Toggle Male / Female in the sticky bar above to inspect both textbook diagrams.',
-        highlightPart: 'male'
-      },
-      {
-        id: 3,
-        shortTitle: 'Female Sys.',
-        title: 'Female System & Fertilisation',
-        body: 'Ovaries release 1 egg every month. Sperms enter via the vagina and meet the egg inside the {{fallopian tube}} (oviduct) — the exact site of fertilisation! The fertilised egg ({{zygote}}) divides into an embryo and implants in the thick uterus lining.',
-        realLifeLink: 'Never write that fertilisation happens in the uterus — it happens inside the Fallopian tube (oviduct)!',
-        highlightPart: 'female'
-      },
-      {
-        id: 4,
-        shortTitle: 'Placenta/Period',
-        title: 'Placenta vs Menstruation',
-        body: 'If fertilised: disc-shaped {{placenta}} with villi passes glucose & O₂ from mother to embryo, and removes waste substances back to mother (~9 months pregnancy; rhythmic uterine contractions deliver baby). If NOT fertilised: egg lives ~1 day, thick lining breaks down and exits as blood & mucus for 2–8 days ({{menstruation}}).',
-        realLifeLink: 'Menstruation is simply the uterus clearing out the unused soft cushion lining each month.',
-        highlightPart: 'placenta'
-      },
-      {
-        id: 5,
-        shortTitle: 'Health/STDs',
-        title: 'STDs & 4 Contraceptive Methods',
-        body: 'Bacterial STDs: Gonorrhoea & Syphilis. Viral STDs: Warts & HIV-AIDS. 4 Methods: (1) Condom barrier [ONLY method blocking STDs too!], (2) Oral pills [change hormone balance, side effects], (3) {{copper-t}} in uterus [NO STD protection, may irritate], (4) Surgery [vasectomy/tubectomy]. Illegal female foeticide harms child sex ratio.',
-        realLifeLink: 'Flip the Contraceptive Comparison switch below to compare pregnancy vs STD protection live!',
-        highlightPart: 'health'
-      }
-    ],
-    whatIfs: [
-      {
-        id: 'unfertilised',
-        label: 'Egg NOT Fertilised (Menstruation)',
-        activeLabel: 'Lining Shedding (2–8d)!',
-        brokenSummary: 'The unfertilised egg lives only about 1 day! The thick spongy red uterine lining slowly breaks down and sheds out as blood and mucus for 2 to 8 days.',
-        sebaQuestion: 'SEBA Q: "Why does menstruation occur?" → Every month the uterus prepares a thick spongy lining for a fertilised egg; if the egg is not fertilised, this lining breaks down and exits via the vagina.'
-      },
-      {
-        id: 'warm_testes',
-        label: 'Move Testes Inside Warm Abdomen',
-        activeLabel: 'Too Hot (37°C) — STALLED!',
-        brokenSummary: 'Temperature gauge jumps to 37°C! The sperm factory stalls because sperm formation requires a LOWER temperature than normal body temperature.',
-        sebaQuestion: 'SEBA Q: "Why are testes located outside the abdominal cavity in the scrotum?" → Sperm formation requires a lower temperature than normal body temperature.'
-      },
-      {
-        id: 'contraceptive_test',
-        label: 'Compare Contraceptive Method',
-        activeLabel: 'Comparing Method',
-        brokenSummary: 'Select Condom, Oral Pills, Copper-T, or Surgery below to test whether it blocks pregnancy AND sexually transmitted diseases (STDs).',
-        sebaQuestion: 'SEBA Q: "If a woman is using a Copper-T, will it help in protecting her from sexually transmitted diseases?" → NO! Only barrier methods like condoms prevent both pregnancy and STDs.',
-        kind: 'cycle',
-        options: [
-          {
-            value: 'condom',
-            label: 'Condom',
-            summary: 'Blocks Pregnancy: YES • Blocks STDs: YES (Physical barrier prevents fluid contact.)',
-            question: 'Only barrier method (condom) protects against BOTH unwanted pregnancy and STDs.'
-          },
-          {
-            value: 'pills',
-            label: 'Oral Pills',
-            summary: 'Blocks Pregnancy: YES • Blocks STDs: NO (Changes hormonal balance; eggs not released; can cause side effects.)',
-            question: 'Oral pills change hormone balance so eggs are not released, with zero STD protection.'
-          },
-          {
-            value: 'copper_t',
-            label: 'Copper-T',
-            summary: 'Blocks Pregnancy: YES • Blocks STDs: NO (Placed in UTERUS; may cause side effects due to irritation.)',
-            question: 'Copper-T (IUCD) sits inside the uterus to prevent pregnancy — it does NOT block STDs!'
-          },
-          {
-            value: 'surgery',
-            label: 'Surgery',
-            summary: 'Blocks Pregnancy: YES • Blocks STDs: NO (Blocks vas deferens or fallopian tube permanently; infection risk if poorly done.)',
-            question: 'Surgical block prevents sperm/egg meeting permanently, safe long-term if properly done, but NO STD protection.'
-          }
-        ]
-      }
-    ],
     doodle: {
       title: 'Human Reproduction & Contraception',
       stamp: 'SEBA Ch 8 • pp. 136–140',
@@ -1229,48 +787,6 @@ export const TRACK_1_STATIONS: StationData[] = [
     bodyRegion: 'lower',
     chronologicalRole: 'The zygote just formed in the Fallopian tube — now watch the exact 50/50 genetic coin-flip.',
     labId: 'sexdet',
-    steps: [
-      {
-        id: 1,
-        shortTitle: '23 Pairs',
-        title: '23 Pairs of Human Chromosomes',
-        body: 'Humans have 23 pairs of chromosomes (46 total). Most (22 pairs) match in both men and women. The 23rd pair — {{sex chromosomes}} — is a perfect matched pair (XX) in women, and a mismatched pair (XY, where Y is shorter) in men.',
-        realLifeLink: 'Every single cell in your body (except sperm & egg) carries this complete set of 23 pairs.',
-        highlightPart: 'pairs'
-      },
-      {
-        id: 2,
-        shortTitle: 'Mother = X',
-        title: 'Mother ALWAYS Gives an X',
-        body: 'Because women carry XX, every single egg cell produced by the mother carries one X chromosome — zero exceptions.',
-        realLifeLink: 'So a mother cannot possibly decide whether the baby is a boy or a girl.',
-        highlightPart: 'mother'
-      },
-      {
-        id: 3,
-        shortTitle: 'Father X/Y',
-        title: 'Father’s Sperm Decides (50/50)',
-        body: 'Men carry XY, so 50% of sperms carry X and 50% carry Y. If an X-sperm fuses with Mother’s X-egg → {{zygote}} XX (Girl). If a Y-sperm fuses with X-egg → XY (Boy). Blaming the mother is scientifically WRONG!',
-        realLifeLink: 'Every single pregnancy is an independent 50/50 coin flip — even after 3 daughters, the next chance is still 50/50!',
-        highlightPart: 'cross'
-      }
-    ],
-    whatIfs: [
-      {
-        id: 'flip_coin',
-        label: 'Flip Father’s 50/50 Sperm (X vs Y)',
-        activeLabel: 'Sperm Selected: Live Cross!',
-        brokenSummary: 'Tap the X-sperm or Y-sperm buttons inside the lab to physically fertilise Mother’s X-egg and watch XX (Girl) or XY (Boy) assemble live!',
-        sebaQuestion: 'SEBA Q: "How is the sex of the child determined in human beings?" → Mother always gives X; Father gives either X (XX Girl, 50%) or Y (XY Boy, 50%).'
-      },
-      {
-        id: 'reptile_mode',
-        label: 'Switch Species → Reptile Temperature Egg',
-        activeLabel: 'Reptile Nest Temp ON!',
-        brokenSummary: 'Some reptiles (like turtles/crocodiles) do NOT use genetics — the temperature at which fertilised eggs are kept decides sex! Snails can even change sex during their lifetime.',
-        sebaQuestion: 'SEBA Q: "Give examples where sex is NOT genetically determined." → Some reptiles (temperature decides sex) and snails (can change sex — not genetically determined).'
-      }
-    ],
     doodle: {
       title: 'Human Sex Determination Cross',
       stamp: 'SEBA Ch 9 • pp. 146–147',

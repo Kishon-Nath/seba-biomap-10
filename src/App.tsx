@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Header } from './components/Header';
-import { SearchModal } from './components/SearchModal';
+import { SearchModal, type SearchJumpTarget } from './components/SearchModal';
 import { TRACK_1_STATIONS } from './data/track1Human';
 import { useProgress } from './store/useProgress';
 import { HomeHub } from './views/HomeHub';
@@ -11,7 +11,14 @@ import { TrackPath } from './views/TrackPath';
 type RouteState =
   | { view: 'home' }
   | { view: 'track'; trackId: string }
-  | { view: 'station'; stationId: string; highlightQuery?: string };
+  | {
+      view: 'station';
+      stationId: string;
+      highlightQuery?: string;
+      initialPartIndex?: number;
+      initialSubIndex?: number;
+      jumpToken?: number;
+    };
 
 export function App() {
   const {
@@ -29,9 +36,17 @@ export function App() {
   const [route, setRoute] = useState<RouteState>({ view: 'home' });
   const [searchOpen, setSearchOpen] = useState(false);
 
-  const openStation = (stationId: string, highlightQuery?: string) => {
-    markStationVisited(stationId);
-    setRoute({ view: 'station', stationId, highlightQuery });
+  const openStation = (target: string | SearchJumpTarget) => {
+    const t: SearchJumpTarget = typeof target === 'string' ? { stationId: target } : target;
+    markStationVisited(t.stationId);
+    setRoute({
+      view: 'station',
+      stationId: t.stationId,
+      highlightQuery: t.query,
+      initialPartIndex: t.partIndex,
+      initialSubIndex: t.subIndex,
+      jumpToken: Date.now()
+    });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -51,7 +66,6 @@ export function App() {
 
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-slate-200 transition-colors dark:bg-[#05080F]">
-      {/* Mobile-First Centered App Shell (max-width 480px on desktop, 100% on phones) */}
       <div className="mx-auto flex min-h-screen w-full max-w-[480px] flex-col bg-[#F8FAFC] shadow-2xl transition-colors dark:bg-[#0B0F19]">
         <Header
           showBack={route.view !== 'home'}
@@ -126,6 +140,9 @@ export function App() {
                   }
                   onNavigateStation={(nextId) => openStation(nextId)}
                   highlightQuery={route.highlightQuery}
+                  initialPartIndex={route.initialPartIndex}
+                  initialSubIndex={route.initialSubIndex}
+                  jumpToken={route.jumpToken}
                 />
               </motion.div>
             )}
@@ -134,8 +151,9 @@ export function App() {
 
         <SearchModal
           open={searchOpen}
+          sex={state.sex}
           onClose={() => setSearchOpen(false)}
-          onJumpToStation={(stationId, q) => openStation(stationId, q)}
+          onJumpToStation={(target) => openStation(target)}
         />
       </div>
     </div>

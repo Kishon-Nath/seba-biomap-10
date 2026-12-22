@@ -5,8 +5,8 @@ import {
   BookOpen,
   CheckCircle2,
   Eye,
-  EyeOff,
   HelpCircle,
+  RotateCcw,
   XCircle
 } from 'lucide-react';
 import { CoachMark } from '../components/CoachMark';
@@ -29,6 +29,9 @@ interface StationStudioProps {
   onRecordMcqScore: (score: number, total: number) => void;
   onNavigateStation: (stationId: string) => void;
   highlightQuery?: string;
+  initialPartIndex?: number;
+  initialSubIndex?: number;
+  jumpToken?: number;
 }
 
 export function StationStudio({
@@ -42,56 +45,77 @@ export function StationStudio({
   onRecordFlashcard,
   onRecordMcqScore,
   onNavigateStation,
-  highlightQuery
+  highlightQuery,
+  initialPartIndex,
+  initialSubIndex,
+  jumpToken
 }: StationStudioProps) {
   const atlas = DIAGRAM_ATLAS[station.labId];
   const parts = sex === 'male' && atlas.maleParts ? atlas.maleParts : atlas.parts;
   const bookView =
     sex === 'male' && atlas.malePrimaryView ? atlas.malePrimaryView : atlas.primaryView;
 
-  const [activeTab, setActiveTab] = useState<StudioTab>(examNightMode ? 'revision' : 'explore');
+  const hasDeepJump = initialPartIndex !== undefined && initialPartIndex >= 0;
+  const [activeTab, setActiveTab] = useState<StudioTab>(
+    examNightMode && !hasDeepJump ? 'revision' : 'explore'
+  );
   const [renderMode, setRenderMode] = useState<DiagramRenderMode>('3d');
-  const [activePartIndex, setActivePartIndex] = useState(0);
-  const [activeSubIndex, setActiveSubIndex] = useState(0);
-  const [isZoomed, setIsZoomed] = useState(false);
+  const [activePartIndex, setActivePartIndex] = useState(
+    hasDeepJump ? Math.min(initialPartIndex!, parts.length - 1) : 0
+  );
+  const [activeSubIndex, setActiveSubIndex] = useState(initialSubIndex ?? 0);
+  const [isZoomed, setIsZoomed] = useState(hasDeepJump);
   const [showCoachMark, setShowCoachMark] = useState(false);
 
   // Tab 2: Exam Revision state
-  const [hideLabels, setHideLabels] = useState(false);
-  const [revealedLabels, setRevealedLabels] = useState<Record<number, boolean>>({});
+  const [activeRevTabIdx, setActiveRevTabIdx] = useState(0);
+  const [revealedPrompts, setRevealedPrompts] = useState<Record<number, boolean>>({});
   const [cardIndex, setCardIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [mcqAnswers, setMcqAnswers] = useState<Record<string, number>>({});
 
-  // Reset per-station state whenever station changes
+  // Sync on station change OR deep-search jump
   useEffect(() => {
-    setActiveTab(examNightMode ? 'revision' : 'explore');
+    const deep = initialPartIndex !== undefined && initialPartIndex >= 0;
+    const nextPartIdx = deep ? Math.min(initialPartIndex!, parts.length - 1) : 0;
+    const nextPart = parts[nextPartIdx] ?? parts[0];
+    const nextSubIdx =
+      deep && initialSubIndex !== undefined
+        ? Math.min(Math.max(0, initialSubIndex), Math.max(0, nextPart.subComponents.length - 1))
+        : 0;
+
+    setActiveTab(examNightMode && !deep ? 'revision' : 'explore');
     setRenderMode('3d');
-    setActivePartIndex(0);
-    setActiveSubIndex(0);
-    setIsZoomed(false);
-    setHideLabels(false);
-    setRevealedLabels({});
+    setActivePartIndex(nextPartIdx);
+    setActiveSubIndex(nextSubIdx);
+    setIsZoomed(deep);
+    setActiveRevTabIdx(sex === 'male' && atlas.revisionTabs && atlas.revisionTabs.length > 1 && (station.labId === 'hormone' || station.labId === 'repro') ? 1 : 0);
+    setRevealedPrompts({});
     setCardIndex(0);
     setFlipped(false);
     setMcqAnswers({});
-  }, [station.id, examNightMode]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [station.id, jumpToken, examNightMode]);
 
-  // Clamp part index when global Male/Female toggle switches
+  // Clamp indices when global Male/Female toggle switches
   useEffect(() => {
     setActivePartIndex(0);
     setActiveSubIndex(0);
     setIsZoomed(false);
-    setRevealedLabels({});
+    if (atlas.revisionTabs && (station.labId === 'hormone' || station.labId === 'repro')) {
+      setActiveRevTabIdx(sex === 'male' ? 1 : 0);
+    }
+    setRevealedPrompts({});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sex]);
 
   // First-time coach mark
   useEffect(() => {
-    if (!coachMarkSeen && activeTab === 'explore') {
+    if (!coachMarkSeen && activeTab === 'explore' && !hasDeepJump) {
       const timer = window.setTimeout(() => setShowCoachMark(true), 250);
       return () => window.clearTimeout(timer);
     }
-  }, [coachMarkSeen, activeTab]);
+  }, [coachMarkSeen, activeTab, hasDeepJump]);
 
   const handleDismissCoach = () => {
     setShowCoachMark(false);
@@ -100,6 +124,28 @@ export function StationStudio({
 
   const activePart = parts[activePartIndex] ?? parts[0];
   const currentCard = station.flashcards[cardIndex] ?? station.flashcards[0];
+
+  // Active diagram inside Tab 2 ("Exam Revision")
+  const revTabs = atlas.revisionTabs;
+  const activeRevView =
+    revTabs && revTabs.length > 0
+      ? revTabs[Math.min(activeRevTabIdx, revTabs.length - 1)]
+      : {
+          id: bookView.id,
+          label: bookView.label,
+          src: bookView.srcBook,
+          credit: bookView.sourceCreditBook,
+          width: bookView.width,
+          height: bookView.height
+        };
+
+  const recallPrompts =
+    atlas.recallPrompts && atlas.recallPrompts.length > 0
+      ? atlas.recallPrompts
+      : atlas.bookRecallLabels.map((lbl, idx) => ({
+          prompt: `Identify key SEBA textbook label #${idx + 1}`,
+          answer: lbl
+        }));
 
   const handleSelectPart = (idx: number) => {
     setActivePartIndex(idx);
@@ -204,13 +250,13 @@ export function StationStudio({
       {/* Search Match Banner */}
       {highlightQuery && (
         <div className="border-b border-amber-400/40 bg-amber-500/10 px-3 py-1.5 text-[12px] text-amber-800 dark:text-amber-200">
-          Jumped from search match: <strong className="font-mono">{highlightQuery}</strong>
+          Deep jump match: <strong className="font-mono">{highlightQuery}</strong> → {activePart.shortLabel}
         </div>
       )}
 
       {/* ==================== TAB 1: EXPLORE DIAGRAM ==================== */}
       {activeTab === 'explore' && (
-        <div className="space-y-3.5 px-3 pb-10 pt-3">
+        <div className="space-y-3.5 px-3 pb-24 pt-3">
           <DiagramExplorer
             atlas={atlas}
             sex={sex}
@@ -245,8 +291,8 @@ export function StationStudio({
 
       {/* ==================== TAB 2: EXAM REVISION ==================== */}
       {activeTab === 'revision' && (
-        <div className="space-y-4 px-3 pb-10 pt-3">
-          {/* Exact SEBA Book Diagram with Hide Labels / Test Yourself */}
+        <div className="space-y-4 px-3 pb-24 pt-3">
+          {/* Crisp Unblurred SEBA Diagrams + Multi-Diagram Pill Switcher + Active Recall Drill */}
           <section className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm dark:border-[#24304A] dark:bg-[#131B2E]">
             <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
@@ -262,76 +308,101 @@ export function StationStudio({
               <button
                 type="button"
                 onClick={() => {
-                  const next = !hideLabels;
-                  setHideLabels(next);
-                  if (next) setRevealedLabels({});
+                  const allRevealed = recallPrompts.every((_, idx) => revealedPrompts[idx]);
+                  if (allRevealed) {
+                    setRevealedPrompts({});
+                  } else {
+                    const next: Record<number, boolean> = {};
+                    recallPrompts.forEach((_, idx) => {
+                      next[idx] = true;
+                    });
+                    setRevealedPrompts(next);
+                  }
                 }}
-                className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3 text-[12px] font-extrabold text-slate-900 active:scale-95 dark:border-[#24304A] dark:bg-[#0B0F19] dark:text-white"
+                className="flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-2.5 text-[11px] font-extrabold text-slate-900 active:scale-95 dark:border-[#24304A] dark:bg-[#0B0F19] dark:text-white"
               >
-                {hideLabels ? (
-                  <Eye className="h-4 w-4 text-emerald-500" />
-                ) : (
-                  <EyeOff className="h-4 w-4 text-red-500" />
-                )}
-                {hideLabels ? 'Show Labels' : 'Hide Labels'}
+                <Eye className="h-3.5 w-3.5 text-sky-500" />
+                {recallPrompts.every((_, idx) => revealedPrompts[idx]) ? 'Hide Drill Answers' : 'Reveal All Answers'}
               </button>
             </div>
 
-            <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-white p-2">
+            {/* Multi-Diagram Pill Tabs */}
+            {revTabs && revTabs.length > 1 && (
+              <div className="no-scrollbar mb-2.5 flex gap-1.5 overflow-x-auto pb-0.5">
+                {revTabs.map((t, idx) => {
+                  const active = idx === activeRevTabIdx;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setActiveRevTabIdx(idx)}
+                      className={`h-8 shrink-0 rounded-full border px-3 text-[11px] font-extrabold transition active:scale-95 ${
+                        active
+                          ? 'border-sky-500 bg-sky-500 text-slate-950 shadow-sm'
+                          : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-sky-400 dark:border-[#24304A] dark:bg-[#0B0F19] dark:text-slate-200'
+                      }`}
+                    >
+                      {t.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Crystal-Clear Unblurred Textbook Diagram */}
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-2">
               <img
-                src={bookView.srcBook}
-                alt={`SEBA Book Diagram — ${station.title}`}
-                width={bookView.width}
-                height={bookView.height}
-                className={`mx-auto block max-h-[320px] w-auto max-w-full object-contain transition duration-300 ${
-                  hideLabels ? 'blur-[6px] opacity-65 select-none' : ''
-                }`}
+                src={activeRevView.src}
+                alt={`SEBA Book Diagram — ${activeRevView.label}`}
+                width={activeRevView.width}
+                height={activeRevView.height}
+                className="mx-auto block max-h-[320px] w-auto max-w-full object-contain"
               />
-              {hideLabels && (
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-4">
-                  <div className="rounded-xl border-2 border-slate-900 bg-white/95 px-3.5 py-2 text-center shadow-lg">
-                    <p className="text-[12px] font-extrabold text-slate-900">
-                      Test Yourself Mode ON
-                    </p>
-                    <p className="text-[11px] text-slate-600">
-                      Recall each textbook label below, then tap to reveal!
-                    </p>
-                  </div>
-                </div>
-              )}
               <p className="mt-1.5 border-t border-slate-100 pt-1 text-center text-[10px] text-slate-500">
-                Source: {bookView.sourceCreditBook}
+                Source: {activeRevView.credit}
               </p>
             </div>
 
-            {/* Active Recall Checklist Chips */}
-            <div className="mt-3">
-              <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Key SEBA Diagram Labels {hideLabels ? '(Tap to reveal)' : ''}
+            {/* Active Recall Exam Drill (Numbered SEBA Prompts -> Tap to Reveal) */}
+            <div className="mt-3.5">
+              <p className="mb-2 font-mono text-[10px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-[#38BDF8]">
+                Active Recall Exam Drill (Tap each question to reveal!)
               </p>
-              <div className="grid grid-cols-2 gap-1.5">
-                {atlas.bookRecallLabels.map((lbl, idx) => {
-                  const hidden = hideLabels && !revealedLabels[idx];
+              <div className="space-y-2">
+                {recallPrompts.map((item, idx) => {
+                  const revealed = Boolean(revealedPrompts[idx]);
                   return (
                     <button
-                      key={lbl}
+                      key={idx}
                       type="button"
                       onClick={() =>
-                        hideLabels &&
-                        setRevealedLabels((prev) => ({ ...prev, [idx]: !prev[idx] }))
+                        setRevealedPrompts((prev) => ({ ...prev, [idx]: !prev[idx] }))
                       }
-                      className={`flex min-h-[36px] items-center gap-1.5 rounded-lg border px-2 py-1 text-left text-[11px] font-bold transition ${
-                        hidden
-                          ? 'border-dashed border-amber-500/60 bg-amber-500/10 text-amber-700 dark:text-amber-300'
-                          : 'border-slate-200 bg-slate-50 text-slate-800 dark:border-[#24304A] dark:bg-[#0B0F19] dark:text-slate-200'
+                      className={`w-full rounded-xl border p-2.5 text-left transition active:scale-[0.99] ${
+                        revealed
+                          ? 'border-emerald-500/45 bg-emerald-500/10'
+                          : 'border-dashed border-amber-500/60 bg-amber-500/5 hover:border-amber-500'
                       }`}
                     >
-                      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-sky-500/20 font-mono text-[9px] font-extrabold text-sky-700 dark:text-[#38BDF8]">
-                        {idx + 1}
-                      </span>
-                      <span className="min-w-0 break-words">
-                        {hidden ? 'Tap to reveal' : lbl}
-                      </span>
+                      <div className="flex items-start gap-2">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-500/20 font-mono text-[10px] font-extrabold text-sky-700 dark:text-[#38BDF8]">
+                          {idx + 1}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[13px] font-bold leading-snug text-slate-900 dark:text-white">
+                            {item.prompt}
+                          </p>
+                          <p
+                            className={`mt-1 text-[13px] font-extrabold ${
+                              revealed
+                                ? 'text-emerald-700 dark:text-emerald-300'
+                                : 'text-amber-700 dark:text-amber-300'
+                            }`}
+                          >
+                            {revealed ? `→ ${item.answer}` : 'Tap to reveal answer'}
+                          </p>
+                        </div>
+                      </div>
                     </button>
                   );
                 })}
@@ -536,7 +607,7 @@ export function StationStudio({
             </div>
           </section>
 
-          {/* 4 SEBA MCQs (>= 3/4 marks station Mastered) */}
+          {/* 4 SEBA MCQs (>= 3/4 marks station Mastered) + Retry Quiz button */}
           <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-[#24304A] dark:bg-[#131B2E]">
             <div className="mb-3 flex items-center justify-between gap-2">
               <h2 className="text-[16px] font-extrabold text-slate-900 dark:text-white">
@@ -558,7 +629,10 @@ export function StationStudio({
                 const chosen = mcqAnswers[q.id];
                 const answered = chosen !== undefined;
                 return (
-                  <div key={q.id} className="space-y-2 border-t border-slate-100 pt-3 first:border-t-0 first:pt-0 dark:border-[#24304A]">
+                  <div
+                    key={q.id}
+                    className="space-y-2 border-t border-slate-100 pt-3 first:border-t-0 first:pt-0 dark:border-[#24304A]"
+                  >
                     <p className="text-[14px] font-bold leading-snug text-slate-900 dark:text-white">
                       {qIdx + 1}. {q.question}
                     </p>
@@ -609,16 +683,27 @@ export function StationStudio({
             </div>
 
             {answeredCount === station.mcqs.length && (
-              <div
-                className={`mt-4 rounded-xl border p-3 text-center text-[13px] font-extrabold ${
-                  currentScore >= 3
-                    ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200'
-                    : 'border-amber-500/50 bg-amber-500/15 text-amber-800 dark:text-amber-200'
-                }`}
-              >
-                {currentScore >= 3
-                  ? `Score ${currentScore}/4 — Station Mastered! Green ring unlocked.`
-                  : `Score ${currentScore}/4 — Review flashcards and retry for ≥3/4!`}
+              <div className="mt-4 space-y-2.5">
+                <div
+                  className={`rounded-xl border p-3 text-center text-[13px] font-extrabold ${
+                    currentScore >= 3
+                      ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200'
+                      : 'border-amber-500/50 bg-amber-500/15 text-amber-800 dark:text-amber-200'
+                  }`}
+                >
+                  {currentScore >= 3
+                    ? `Score ${currentScore}/4 — Station Mastered! Green ring unlocked.`
+                    : `Score ${currentScore}/4 — Review flashcards and retry for ≥3/4!`}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setMcqAnswers({})}
+                  className="flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 text-[13px] font-extrabold text-slate-900 transition active:scale-[0.98] dark:border-[#24304A] dark:bg-[#0B0F19] dark:text-white"
+                >
+                  <RotateCcw className="h-4 w-4 text-sky-500" />
+                  Retry Quiz
+                </button>
               </div>
             )}
 
@@ -643,7 +728,7 @@ export function StationStudio({
         </div>
       )}
 
-      {/* Visual Guide Coach-Mark Modal */}
+      {/* Centered Visual Guide Modal */}
       <CoachMark open={showCoachMark} onDismiss={handleDismissCoach} />
     </div>
   );
