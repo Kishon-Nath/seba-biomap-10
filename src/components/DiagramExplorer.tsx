@@ -170,7 +170,10 @@ export function DiagramExplorer({
     isCloseupSwap && activePart?.swapToView ? activePart.swapToView : basePrimaryView;
 
   const [imgError, setImgError] = useState(false);
-  const imgSrc = renderMode === 'book' ? currentView.srcBook : currentView.src3d;
+  const rawSrc = renderMode === 'book' ? currentView.srcBook : currentView.src3d;
+  const imgSrc = rawSrc.startsWith('http')
+    ? rawSrc
+    : `${import.meta.env.BASE_URL}${rawSrc.replace(/^\//, '')}`;
   const sourceCredit =
     renderMode === 'book' ? currentView.sourceCreditBook : currentView.sourceCredit3d;
 

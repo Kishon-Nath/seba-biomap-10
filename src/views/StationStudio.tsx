@@ -352,7 +352,11 @@ export function StationStudio({
             {/* Crystal-Clear Unblurred Textbook Diagram */}
             <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-2">
               <img
-                src={activeRevView.src}
+                src={
+                  activeRevView.src.startsWith('http')
+                    ? activeRevView.src
+                    : `${import.meta.env.BASE_URL}${activeRevView.src.replace(/^\//, '')}`
+                }
                 alt={`SEBA Book Diagram — ${activeRevView.label}`}
                 width={activeRevView.width}
                 height={activeRevView.height}
